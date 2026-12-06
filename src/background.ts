@@ -388,11 +388,9 @@ async function handlePromptMessage(
       return;
     }
     const senderWindowOrTabId = browser.windows ? sender.tab?.windowId : sender.tab?.id;
-    if (
-      openPrompt.windowId !== undefined &&
-      senderWindowOrTabId !== undefined &&
-      senderWindowOrTabId !== openPrompt.windowId
-    ) {
+    // Fail closed: pages without a tab (e.g. the toolbar popup) never match the
+    // window the prompt was opened in, so they are rejected, not skipped.
+    if (openPrompt.windowId === undefined || senderWindowOrTabId !== openPrompt.windowId) {
       console.warn('Rejected prompt message from mismatched window/tab');
       return;
     }
@@ -645,11 +643,9 @@ async function handlePinMessage(
   }
 
   const senderWindowOrTabId = browser.windows ? sender.tab?.windowId : sender.tab?.id;
-  if (
-    pinPrompt.windowId !== undefined &&
-    senderWindowOrTabId !== undefined &&
-    senderWindowOrTabId !== pinPrompt.windowId
-  ) {
+  // Fail closed: pages without a tab (e.g. the toolbar popup) never match the
+  // window the PIN prompt was opened in, so they are rejected, not skipped.
+  if (pinPrompt.windowId === undefined || senderWindowOrTabId !== pinPrompt.windowId) {
     return { success: false, error: 'PIN prompt window mismatch' };
   }
 
