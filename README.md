@@ -33,6 +33,8 @@ async window.nostr.nip44.decrypt(peer, ciphertext): string // takes peer pubkey,
 
 nos2x-fox includes optional PIN protection to encrypt your private keys. When enabled, your private keys are encrypted using a PIN you choose, and you'll need to enter the PIN each time you use the extension (after the first unlock, the PIN is cached for 10 minutes).
 
+After 5 consecutive failed PIN attempts, verification is temporarily locked out to slow brute-force guessing: each additional failure doubles the lockout (starting at 2 seconds), capped at 5 minutes. A successful unlock resets the counter.
+
 ### How to Enable/Disable PIN Protection
 
 1. Open the extension options page
